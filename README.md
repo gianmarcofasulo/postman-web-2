@@ -1,81 +1,68 @@
-# HTTP Client - Progetto Pratico 2024/2025
+# HTTP Client – Practical Project 2024/2025
 
-## Descrizione del Progetto
+## Project Overview
+This project involves the development of a reusable HTTP client component similar to Postman, built with **Angular**. The client enables users to organize, send, and view HTTP requests in collections through an intuitive UI, supporting configuration and direct interaction with responses.
 
-Questo progetto consiste nello sviluppo di un client HTTP riutilizzabile simile a Postman, implementato utilizzando un framework front-end (React, Vue, Angular o Svelte). Il componente permette la gestione e l'invio di richieste HTTP, organizzate in collections, con una UI intuitiva per visualizzare richieste e risposte.
+## Technologies Used
+- **Frontend Framework:** Angular
+- **Build Tool:** Angular CLI
+- **Backend:** [SUPSI HTTP Client](https://supsi-ticket.cloudns.org/supsi-http-client/swagger-ui.html)
 
-## Tecnologie Utilizzate
+## Main Features
+- **Expandable list of HTTP requests, grouped in collections**
+- **Send HTTP requests**: Configure method, URI, headers, and body
+- **Response visualization**: Preview responses based on data type
+- **Create, edit, and remove requests** within a collection
+- **Search functionality**: Client-side filter for requests/collections
+- **Import/Export collections** to/from file
+- **Response click management**: View HTTP response details upon selection
+- **Component configurability via props**
 
-- Framework assegnato: **Angular**
-- Strumento di build: **Vite.js (per React, Vue, Svelte) / Angular CLI (per Angular)**
-- Backend fornito: **[SUPSI HTTP Client](https://supsi-ticket.cloudns.org/supsi-http-client/swagger-ui.html)**
+## Installation and Startup
 
-## Funzionalità Principali
+1. **Clone the repository:**
+git clone https://github.com/user/repository.git
+cd repository
 
-- Visualizzazione di una lista espandibile di richieste HTTP, raggruppate in collections
-- Invio di richieste HTTP con configurazione di metodo, URI, headers e body
-- Visualizzazione della risposta, con preview a seconda del tipo di dato
-- Creazione, modifica e rimozione di richieste in una collection
-- Ricerca di una richiesta o collection con filtro lato client
-- Esportazione e importazione di collections da/su file
-- Gestione del click su una risposta HTTP per visualizzare dettagli
-- Configurabilità del componente tramite props
+2. **Install dependencies:**
+npm install # or yarn install
 
-## Installazione e Avvio
+3. **Start the project:**
+npm run dev # or yarn dev
 
-1. **Clonare il repository:**
-   ```bash
-   git clone https://github.com/user/repository.git
-   cd repository
-   ```
-2. **Installare le dipendenze:**
-   ```bash
-   npm install  # o yarn install
-   ```
-3. **Avviare il progetto:**
-   ```bash
-   npm run dev  # o yarn dev
-   ```
-4. **Aprire nel browser:**
-   ```
-   http://localhost:5173  # (o la porta specificata da Vite/Angular CLI)
-   ```
+4. **Open in your browser:**
+http://localhost:5173 # or the port specified by Angular CLI
 
-## Configurazione del Componente
+## Component Configuration
 
-Il componente può essere utilizzato con diverse configurazioni:
-
-```jsx
+The HTTP client component can be used with various configuration options:
 <HttpClient
-  url="https://supsi-ticket.cloudns.org/supsi-http-client/bff/"
-  search={false}
-  collections={true}
-  onResponseMessageClick={(response) => alert(response.statusCode)}
+url="https://supsi-ticket.cloudns.org/supsi-http-client/bff/"
+search={false}
+collections={true}
+onResponseMessageClick={(response) => alert(response.statusCode)}
 />
-```
 
-### Props disponibili
+### Available Props
 
-| Prop                     | Tipo     | Descrizione                                             |
-| ------------------------ | -------- | ------------------------------------------------------- |
-| `url`                    | String   | URL di base per il backend                              |
-| `search`                 | Boolean  | Abilita/disabilita la barra di ricerca                  |
-| `collections`            | Boolean  | Mostra/nasconde la lista delle collections              |
-| `onResponseMessageClick` | Function | Callback per la gestione del click su una risposta HTTP |
+| Prop                     | Type     | Description                                               |
+|--------------------------|----------|-----------------------------------------------------------|
+| `url`                    | String   | Base URL for backend                                      |
+| `search`                 | Boolean  | Enables/disables the search bar                           |
+| `collections`            | Boolean  | Shows/hides the collections list                          |
+| `onResponseMessageClick` | Function | Callback for handling click on HTTP response message      |
 
-## API Endpoints Utilizzati
+## API Endpoints Used
 
-- **Lista delle collections:** `GET /collections`
-- **Lista richieste per collection:** `GET /collections/{COLLECTION_ID}/requests?apiKey=API_KEY`
-- **Creazione richiesta:** `POST /collections/{COLLECTION_ID}/requests`
-- **Modifica richiesta:** `POST /requests/{REQUEST_ID}`
-- **Eliminazione richiesta:** `DELETE /requests/{REQUEST_ID}`
+- **List collections:** `GET /collections`
+- **List requests for collection:** `GET /collections/{COLLECTION_ID}/requests?apiKey=API_KEY`
+- **Create request:** `POST /collections/{COLLECTION_ID}/requests`
+- **Edit request:** `POST /requests/{REQUEST_ID}`
+- **Delete request:** `DELETE /requests/{REQUEST_ID}`
 
-
-## Contributori
-
+## Contributors
 - **Gianmarco Fasulo**
 
 ---
 
-© 2025 - Progetto Applicazioni Web 2
+© 2025 – Web Applications 2 Project
