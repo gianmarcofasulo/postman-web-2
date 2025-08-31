@@ -71,24 +71,10 @@ Il componente può essere utilizzato con diverse configurazioni:
 - **Modifica richiesta:** `POST /requests/{REQUEST_ID}`
 - **Eliminazione richiesta:** `DELETE /requests/{REQUEST_ID}`
 
-## Deliverables
-
-- **Codice sorgente**
-- **Pagina demo** con istanze multiple del componente
-- **Presentazione (10 slide)** con:
-  - Panoramica sul framework usato
-  - Dettagli sull'implementazione
-  - Dimostrazione del funzionamento
-
-## Scadenze
-
-- **Consegna codice e demo:** 6 aprile 2025
-- **Presentazione:** settimana dal 7 aprile 2025
 
 ## Contributori
 
 - **Gianmarco Fasulo**
-- **Guglielmo Gagliardi**
 
 ---
 
