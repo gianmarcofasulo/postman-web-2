@@ -1,0 +1,458 @@
+/* Sidebar */
+.sidebar {
+  padding: 5px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Titolo */
+.sidebar .title {
+  font-size: 22px;
+  margin-bottom: 5px;
+  margin-top: 5px;
+  color: #007bff;
+}
+
+.custom-separator {
+  border: none;
+  border-top: 1px solid #dee2e6; /* Colore grigio chiaro */
+  margin: 12px 0;               /* Spazio sopra e sotto */
+}
+
+
+/* Barra di ricerca */
+.search-bar {
+  display: flex;
+  align-items: center;
+  padding: 1px;
+  background: white;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  border: 2px solid #ddd;
+  transition: all 0.2s ease-in-out;
+}
+
+.search-bar:hover {
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+}
+
+.search-icon{
+  margin-left: 6px;
+  font-size: 16px;
+  color: #007bff;;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.search-icon:hover{
+  color: #007bff;
+}
+
+/* Input della barra di ricerca */
+.search-input {
+  border: none;
+  padding: 8px;
+  flex-grow: 1;
+  color: #333;
+  font-size: 14px;
+  transition: background 0.2s ease-in-out, transform 0.1s ease-in-out;
+  outline: none;
+  background: transparent;
+}
+
+/* Lista delle collezioni */
+.collection-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Header delle collezioni */
+.collection-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px;
+  cursor: pointer;
+  background: #e9ecef;
+  border-radius: 6px;
+  margin-bottom: 5px;
+  font-weight: bold;
+  color: #333;
+  font-size: 14px;
+  transition: background 0.2s ease-in-out, transform 0.1s ease-in-out;
+}
+
+.edit-icon {
+
+  font-size: 12px;
+  color: #666;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.edit-icon:hover {
+  color: #007bff;
+}
+
+.edit-input {
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 4px;
+  font-size: 14px;
+  width: 100px;
+}
+
+.collection-header:hover {
+  background: #d6d8db;
+  transform: scale(1.02);
+}
+
+.collection-header fa-icon:first-child {
+  color: #007bff; /* Colore blu per l'icona della cartella */
+  font-size: 18px; /* Aumenta leggermente la dimensione */
+}
+
+.collection-header .toggle-icon {
+  color: #666; /* Colore grigio per l'icona di espansione */
+  transition: transform 0.3s ease, color 0.3s;
+}
+
+.collection-header:hover fa-icon:first-child {
+  color: #0056b3; /* Cambia colore al passaggio del mouse */
+}
+
+.collection-header:hover .toggle-icon {
+  color: #333; /* Cambia colore dell'icona di toggle al passaggio del mouse */
+}
+
+
+/* Contenitore della lista di richieste (effetto card) */
+.request-card {
+  background: #f8f9fa; /* Colore leggermente grigio per differenziare dalla sidebar */
+  border-radius: 8px;
+  padding: 7px;
+  transition: all 0.3s ease-in-out;
+}
+
+/* Singola richiesta */
+.request-item {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+  background: #ffffff;
+  border-radius: 6px;
+  transition: background 0.2s ease-in-out, transform 0.1s ease-in-out;
+  margin-bottom: 4px;
+}
+
+
+/* Effetto hover sulla richiesta */
+.request-item:hover {
+  background: #e9ecef;
+  transform: scale(1.02);
+}
+
+/* Contenuto della richiesta */
+.request-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+/* Nome della richiesta */
+.request-name {
+  font-weight: bold;
+  font-size: 13px;
+  color: #333;
+}
+
+/* Metodo della richiesta (es. GET, POST) */
+.request-method {
+  padding: 6px 6px;
+  font-size: 9px;
+  font-weight: bold;
+  border-radius: 5px;
+  text-transform: uppercase;
+  min-width: 36px;
+  text-align: center;
+  margin-left: 8px;
+}
+
+/* Messaggio di nessun risultato */
+.no-results {
+  text-align: center;
+  font-size: 14px;
+  color: #000000;
+  margin-top: 15px;
+  padding: 10px;
+  background: #fd6f5c;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Contenitore per le icone per mantenerle allineate */
+.icons-container {
+  display: flex;
+  gap: 2px; /* Spazio tra le icone */
+  align-items: center;
+}
+
+/* Stile per l'icona di download */
+.download-icon {
+  font-size: 14px; /* Piccola e discreta */
+  color: #007bff;
+  cursor: pointer;
+  transition: color 0.2s ease-in-out, transform 0.1s ease-in-out;
+}
+
+.download-icon:hover {
+  color: #333;
+  transform: scale(1.1);
+}
+
+/* Stile per l'icona di espansione */
+.toggle-icon {
+  color: #666;
+  transition: transform 0.3s ease, color 0.3s;
+}
+
+.collection-header:hover .toggle-icon {
+  color: #333;
+}
+
+.upload-collection-wrapper {
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid #ccc ;
+  text-align: center;
+  transition: all 0.2s ease-in-out;
+}
+
+.upload-collection-wrapper.drag-over {
+  border: 2px dashed #007bff;
+  background-color: #e9f2ff;
+  padding: 20px 10px;
+}
+
+.upload-collection-btn {
+  width: 100%;
+  padding: 10px;
+  background: #e9ecef;
+  color: #000;
+  font-weight: normal; /* 👈 niente grassetto */
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: background 0.2s ease-in-out, transform 0.1s ease-in-out, color 0.2s;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.upload-collection-btn fa-icon {
+  color: #007bff;
+  font-size: 14px;
+}
+
+.upload-collection-btn:hover {
+  background-color: #d6d8db;
+  transform: scale(1.01);
+}
+
+.drop-hint {
+  font-size: 12px;
+  color: #444;
+  margin-top: 6px;
+  font-style: italic;
+  opacity: 0.8;
+  transition: color 0.3s ease;
+}
+
+.edit-icon {
+  font-size: 14px;
+  color: #007bff;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.edit-icon:hover {
+  color: #666;
+  transform: scale(1.1);
+}
+
+.edit-input {
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 4px;
+  font-size: 14px;
+  width: 100px;
+}
+
+.request-menu-wrapper {
+  position: relative;
+  margin-right: 10px;
+  align-items: end;
+}
+
+.request-menu-icon {
+  cursor: pointer;
+  font-size: 16px;
+  padding: 3px;
+  color: #555;
+  transition: color 0.2s ease;
+}
+
+.request-menu-icon:hover {
+  color: #007bff;
+}
+
+.request-dropdown {
+  position: absolute;
+  top: 30px;
+  background-color: #ffffff;
+  border: 1px solid #ddd;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  border-radius: 6px;
+  z-index: 9999;
+  min-width: 120px;
+  right: 20;
+  animation: fadeIn 0.2s ease-in-out;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  opacity: 1;
+}
+
+.request-dropdown-item {
+  padding: 8px 12px;
+  font-size: 13px;
+  color: #333;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.request-dropdown-item:hover {
+  background-color: #f1f1f1;
+  z-index: 9999;
+}
+
+.request-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.request-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+
+/* Colori specifici per i metodi HTTP */
+.request-method.get { background: #28a745; color: white; }
+.request-method.post { background: #007bff; color: white; }
+.request-method.put { background: #ffc107; color: white; }
+.request-method.delete { background: #dc3545; color: white; }
+.request-method.patch { background: #17a2b8; color: white; }
+.request-method.options { background: #6c757d; color: white; }
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+.request-item.menu-open {
+  background: none !important;
+  transform: none !important;
+}
+
+.dropdown-icon {
+  font-size: 14px;
+  margin-left: 6px;
+  color: #666;
+  transition: color 0.2s;
+}
+
+.request-dropdown-item:hover .dropdown-icon {
+  color: #007bff;
+  font-size: 15px;
+}
+
+@keyframes pulse {
+  0% {
+    text-shadow: 0 0 0px #007bff;
+    color: #007bff;
+  }
+  50% {
+    text-shadow: 0 0 8px #66b2ff;
+    color: #3399ff;
+  }
+  100% {
+    text-shadow: 0 0 0px #007bff;
+    color: #007bff;
+  }
+}
+
+.typing-hover {
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 2px solid #007bff;
+  max-width: 0;
+  display: inline-block;
+  animation: none;
+  transition: max-width 0.5s ease-in-out;
+}
+
+.title.pulse-title .typing-hover {
+  animation: typing 2.5s steps(20, end) forwards, blink 0.7s step-end infinite;
+}
+
+@keyframes typing {
+  from { max-width: 0; }
+  to { max-width: 100%; }
+}
+
+@keyframes blink {
+  from, to { border-color: transparent }
+  50% { border-color: #007bff; }
+}
+
+.create-request-btn {
+  background: #ffffff;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 4px 12px;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  transition: background 0.2s ease-in-out, transform 0.1s ease-in-out;
+  height: 23px;
+}
+
+.create-request-btn:hover {
+  background-color: #e9ecef;
+  transform: scale(1.05);
+  color: #007bff;
+  border-color: #007bff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.edit-input {
+  font-size: 12px;
+}

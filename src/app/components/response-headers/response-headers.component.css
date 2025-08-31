@@ -1,0 +1,164 @@
+.headers-container {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(4px);
+  border-radius: 12px;
+  padding: 16px;
+  margin-top: 20px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+  border: 1px solid #e9ecef;
+  transition: box-shadow 0.3s ease;
+}
+
+.headers-container:hover {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+
+.headers-title {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: #0d6efd;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  border-left: 3px solid #0d6efd;
+  padding-left: 10px;
+}
+
+.headers-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 8px;
+  font-size: 13px;
+}
+
+.headers-table thead th {
+  background: #f8f9fa;
+  color: #495057;
+  text-align: left;
+  padding: 8px 12px;
+  font-weight: 500;
+  font-size: 12px;
+  border-bottom: 1px solid #dee2e6;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.headers-table tbody tr {
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.02);
+  border-radius: 8px;
+  transition: background 0.2s ease;
+}
+
+.headers-table tbody tr:hover {
+  background: #f5f7f9;
+}
+
+.header-name {
+  color: #0d6efd;
+  font-weight: 500;
+  padding: 8px 12px;
+  white-space: nowrap;
+  vertical-align: top;
+}
+
+.header-value {
+  padding: 8px 12px;
+  color: #333;
+}
+
+.header-value div {
+  background-color: #f1f3f5;
+  border: 1px solid #dee2e6;
+  color: #212529;
+  padding: 5px 10px;
+  border-radius: 16px;
+  font-family: monospace;
+  font-size: 12px;
+  display: inline-block;
+  margin: 4px 6px 4px 0;
+}
+
+@media (max-width: 768px) {
+  .headers-container {
+    padding: 12px;
+  }
+
+  .headers-title {
+    font-size: 13px;
+    padding-left: 8px;
+  }
+
+  .headers-table thead th,
+  .header-name,
+  .header-value {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
+  .header-value div {
+    font-size: 11px;
+    padding: 4px 8px;
+  }
+}
+
+.header-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.header-downloads {
+  display: flex;
+  gap: 1px;
+}
+
+.download-btn {
+  background-color: #007bff;
+  color: white;
+  padding: 8px 12px;
+  min-width: 32px;
+  min-height: 32px;
+  margin-right: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.2s ease-in-out;
+  position: relative;
+}
+.download-btn:hover {
+  background-color: #0056b3;
+  color: white;
+}
+
+.download-btn i {
+  font-size: 16px;
+  color: white;
+}
+
+.tooltip-wrapper .custom-tooltip {
+  visibility: hidden;
+  opacity: 0;
+  background-color: #333;
+  color: white;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  white-space: nowrap;
+  position: absolute;
+  top: -38px;
+  left: 50%;
+  transform: translateX(-50%);
+  transition: opacity 0.2s ease;
+  z-index: 10;
+}
+
+.tooltip-wrapper:hover .custom-tooltip {
+  visibility: visible;
+  opacity: 1;
+}

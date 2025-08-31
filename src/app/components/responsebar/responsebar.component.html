@@ -1,0 +1,17 @@
+<div class="response-container">
+  <ng-container *ngIf="responseData?.body; else noData">
+    <iframe
+      [attr.srcdoc]="transformToHtml(responseData.body)"
+      width="100%"
+      height="600px"
+      style="border: none;">
+    </iframe>
+    <div class="download-btn-wrapper" *ngIf="responseData?.body && showRaw === false">
+      <button class="download-btn" (click)="downloadResponse()" title="Scarica la risposta">Download</button>
+    </div>
+  </ng-container>
+
+  <ng-template #noData>
+    <p>Nessuna risposta ricevuta.</p>
+  </ng-template>
+</div>

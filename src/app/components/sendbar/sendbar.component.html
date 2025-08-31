@@ -1,0 +1,24 @@
+<div class="send-bar">
+  <select
+    class="method-select"
+    [(ngModel)]="selectedRequest.method"
+    [ngClass]="selectedRequest?.method?.toLowerCase()"
+  >
+    <option value="GET">GET</option>
+    <option value="POST">POST</option>
+    <option value="PUT">PUT</option>
+    <option value="DELETE">DELETE</option>
+  </select>
+
+  <input
+    type="text"
+    class="url-input"
+    [(ngModel)]="selectedRequest.uri"
+    placeholder="Inserisci richiesta URL"
+  />
+
+  <button class="send-button" (click)="onSendClick()" title="Invia richiesta">
+    Send
+    <fa-icon [icon]="'paper-plane'"></fa-icon>
+  </button>
+</div>

@@ -1,0 +1,55 @@
+<!-- Sezione Headers e Body -->
+<div class="request-options">
+  <!-- Headers Section -->
+  <div class="headers-section">
+    <table class="headers-table">
+      <thead>
+        <tr>
+          <th>Header</th>
+          <th>Value</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let header of headers; let i = index">
+          <td>
+            <input
+              type="text"
+              [(ngModel)]="header.name"
+              placeholder="Header name"
+            />
+          </td>
+          <td>
+            <input
+              type="text"
+              [(ngModel)]="header.value"
+              placeholder="Header value"
+            />
+          </td>
+          <td>
+            <fa-icon
+              class="delete-icon"
+              [icon]="'trash'"
+              (click)="removeHeader(i)"
+            ></fa-icon>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <button class="add-button" (click)="addHeader()" title="Aggiungi parametro">
+      <fa-icon [icon]="'plus'"></fa-icon>
+    </button>
+  </div>
+
+  <!-- Request Body -->
+  <div class="body-section">
+    <textarea
+      class="request-body"
+      [(ngModel)]="requestBody"
+      (ngModelChange)="emitChanges()"
+      placeholder="Request body content..."
+    ></textarea>
+  </div>
+</div>
+
+<app-status-code></app-status-code>

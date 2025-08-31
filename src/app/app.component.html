@@ -1,0 +1,18 @@
+<app-http-client
+  [url]="'https://supsi-ticket.cloudns.org/supsi-http-client/bff'"
+  [search]="true"
+  [collections]="true"
+  [onSendResponseFn]="handleResponseFromHttpClient"
+>
+</app-http-client>
+
+<br />
+
+<!--
+<app-http-client
+  [url]="'https://supsi-ticket.cloudns.org/supsi-http-client/bff/collections'"
+  [search]="false"
+  [collections]="true"
+  [onSendResponseFn]="handleResponseFromSecondClient">
+</app-http-client>
+-->

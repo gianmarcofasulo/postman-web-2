@@ -1,0 +1,37 @@
+<div class="headers-container" *ngIf="headers.length > 0">
+  <div class="header-actions">
+    <h3 class="headers-title">Response Headers</h3>
+
+    <div class="header-downloads">
+      <button class="download-btn tooltip-wrapper" (click)="downloadAs('json')">
+        <fa-icon [icon]="'file-excel'"></fa-icon>
+        <span class="custom-tooltip">Download .json</span>
+      </button>
+      <button class="download-btn tooltip-wrapper" (click)="downloadAs('csv')">
+        <fa-icon [icon]="'file-csv'"></fa-icon>
+        <span class="custom-tooltip">Download .csv</span>
+      </button>
+      <button class="download-btn tooltip-wrapper" (click)="downloadAs('txt')">
+        <fa-icon [icon]="'file-lines'"></fa-icon>
+        <span class="custom-tooltip">Download .txt</span>
+      </button>
+    </div>
+  </div>
+
+  <table class="headers-table">
+    <thead>
+      <tr>
+        <th>Header</th>
+        <th>Value(s)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let header of headers">
+        <td class="header-name">{{ header.key }}</td>
+        <td class="header-value">
+          <div *ngFor="let val of header.value">{{ val }}</div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

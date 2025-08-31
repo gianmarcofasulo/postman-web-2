@@ -1,0 +1,36 @@
+<div class="app-container">
+  <!-- Sidebar -->
+  <app-sidebar
+    [searchEnabled]="search"
+    [sendUrl]="url"
+    [collectionsEnabled]="collections"
+  ></app-sidebar>
+
+  <!-- Contenitore principale -->
+  <div class="main-container">
+    <app-sendbar (sendClicked)="onSendResponse($event)"></app-sendbar>
+
+    <app-headers-section></app-headers-section>
+
+    <!-- Risposta + Preview side-by-side -->
+    <div class="response-preview-wrapper">
+      <div class="raw-response">
+        <h3 class="headers-title">
+          <fa-icon [icon]="'code'" class="title-icon"></fa-icon>
+          Raw Response
+        </h3>
+        <app-responsebar [showRaw]="true"></app-responsebar>
+      </div>
+
+      <div class="visual-preview">
+        <h3 class="headers-title">
+          <fa-icon [icon]="'eye'" class="title-icon"></fa-icon>
+          Preview
+        </h3>
+        <app-responsebar [showRaw]="false"></app-responsebar>
+      </div>
+    </div>
+
+    <app-response-headers></app-response-headers>
+  </div>
+</div>

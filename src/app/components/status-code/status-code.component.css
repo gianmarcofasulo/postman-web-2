@@ -1,0 +1,102 @@
+.status-code {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+}
+
+.status-button {
+  padding: 8px 14px;
+  font-weight: 600;
+  font-size: 13px;
+  background-color: #007bff;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: background-color 0.25s ease, transform 0.1s ease;
+}
+
+.status-button:hover {
+  background-color: #0056b3;
+  transform: scale(1.03);
+}
+
+.status-text {
+  font-size: 14px;
+  font-weight: 650;
+  color: #212529;
+  background: #f8f9fa;
+  padding: 10px 14px;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: background-color 0.2s ease;
+
+}
+
+.status-text:hover {
+  background-color: #e9ecef;
+}
+
+.status-icon {
+  font-size: 16px;
+  color: #007bff;
+}
+
+/* 🔵 Success 2xx */
+.status-success {
+  background-color: #e6f4ea;
+  color: #198754;
+
+}
+
+/* 🟡 Redirect 3xx */
+.status-redirect {
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+/* 🟠 Client error 4xx */
+.status-client-error {
+  background-color: #f8d7da;
+  color: #842029;
+}
+
+/* 🔴 Server error 5xx */
+.status-server-error {
+  background-color: #f5c6cb;
+  color: #721c24;
+}
+
+/* ⚪ Unknown / fallback */
+.status-unknown {
+  background-color: #e2e3e5;
+  color: #41464b;
+}
+
+.status-button-icon {
+  background: #f8f9fa;
+  padding: 10px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.status-button-icon:hover {
+  background-color: #e9ecef;
+  transform: scale(1.05);
+}
+
+.status-icon.danger {
+  color: #dc3545; /* rosso */
+}
+
+.status-icon.edit {
+  color: #ffc107; /* giallo-arancio */
+}

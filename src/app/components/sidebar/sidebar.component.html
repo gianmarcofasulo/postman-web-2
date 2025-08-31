@@ -1,0 +1,197 @@
+<div class="sidebar">
+  <h3 class="title pulse-title">
+    <span class="typing-hover">Collections</span>
+  </h3>
+
+  <hr class="custom-separator" />
+
+  <!-- Search Bar -->
+  <div *ngIf="searchEnabled" class="search-bar">
+    <fa-icon [icon]="'search'" class="search-icon"></fa-icon>
+    <input
+      type="text"
+      placeholder="Search collections..."
+      class="search-input"
+      [(ngModel)]="searchQuery"
+      (input)="filterCollections()"
+    />
+  </div>
+
+  <!-- Collections List -->
+  <ul *ngIf="collectionsEnabled" class="collection-list">
+    <li
+      *ngFor="let collection of filteredCollections"
+      [class.expanded]="collection.expanded"
+    >
+      <div class="collection-header" (click)="toggleCollection(collection)">
+        <!-- Icone laterali a destra -->
+        <div class="icons-container" (click)="$event.stopPropagation()">
+          <!-- Icône cartella -->
+          <fa-icon
+            [icon]="collection.expanded ? 'folder-open' : 'folder'"
+          ></fa-icon>
+        </div>
+
+        <!-- Nome o input per modifica -->
+        <span *ngIf="!collection.editing">{{ collection.name }}</span>
+        <input
+          *ngIf="collection.editing"
+          [(ngModel)]="collection.name"
+          (click)="$event.stopPropagation()"
+          (keydown.enter)="saveCollectionName(collection)"
+          (blur)="saveCollectionName(collection)"
+          class="edit-input"
+        />
+        <fa-icon
+          class="download-icon"
+          [icon]="'download'"
+          (click)="downloadCollection(collection, $event)"
+        >
+        </fa-icon>
+
+        <!-- Icona matita per modificare -->
+        <fa-icon
+          class="edit-icon"
+          [icon]="'pen'"
+          (click)="editCollectionName(collection, $event)"
+        >
+        </fa-icon>
+
+        <fa-icon
+          class="toggle-icon"
+          [icon]="collection.expanded ? 'angle-down' : 'angle-right'"
+        >
+        </fa-icon>
+      </div>
+
+      <ul *ngIf="collection.expanded" class="request-card">
+        <li
+          *ngFor="let request of collection.requests"
+          class="request-item"
+          (click)="selectRequest(request)"
+          [class.menu-open]="request.showMenu"
+        >
+          <div class="request-content">
+            <input
+              *ngIf="request.editingName"
+              [(ngModel)]="request.name"
+              (click)="$event.stopPropagation()"
+              (keydown.enter)="saveRequestName(request, $event)"
+              (blur)="saveRequestName(request, $event)"
+              class="edit-input"
+            />
+            <span
+              *ngIf="!request.editingName"
+              class="request-name"
+              (dblclick)="editRequestName(request, $event)"
+            >
+              {{ request.name }}
+            </span>
+            <div class="request-right">
+              <span class="request-method {{ request.method | lowercase }}">{{
+                request.method
+              }}</span>
+
+              <!-- Icona menu -->
+              <div class="request-menu-wrapper">
+                <fa-icon
+                  [icon]="'ellipsis-v'"
+                  class="request-menu-icon"
+                  (click)="
+                    request.showMenu = !request.showMenu;
+                    $event.stopPropagation()
+                  "
+                >
+                </fa-icon>
+
+                <!-- Dropdown -->
+                <div
+                  class="request-dropdown"
+                  *ngIf="request.showMenu"
+                  (click)="$event.stopPropagation()"
+                >
+                  <div
+                    class="request-dropdown-item"
+                    (click)="saveRequest(request, collection, $event)"
+                  >
+                    Salva
+                    <fa-icon
+                      [icon]="'floppy-disk'"
+                      class="dropdown-icon"
+                    ></fa-icon>
+                  </div>
+                  <div
+                    class="request-dropdown-item"
+                    (click)="editRequestName(request, $event)"
+                  >
+                    Rinomina
+                    <fa-icon [icon]="'pen'" class="dropdown-icon"></fa-icon>
+                  </div>
+                  <div
+                    class="request-dropdown-item"
+                    (click)="deleteRequest(request, collection)"
+                  >
+                    Elimina
+                    <fa-icon [icon]="'trash'" class="dropdown-icon"></fa-icon>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+        <!-- Card per nuova richiesta -->
+        <li class="request-item">
+          <div class="request-content">
+            <input
+              type="text"
+              [(ngModel)]="collection.newRequestName"
+              placeholder="Nuova richiesta"
+              class="edit-input"
+              (click)="$event.stopPropagation()"
+            />
+            <div class="request-right">
+              <button
+                class="upload-collection-btn create-request-btn"
+                (click)="createRequest(collection)"
+              >
+                <fa-icon [icon]="'plus'"></fa-icon>
+                Crea
+              </button>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </li>
+  </ul>
+
+  <!-- Messaggio se nessuna collection viene trovata -->
+  <p *ngIf="filteredCollections.length === 0" class="no-results">
+    🚀 Ops! Nessuna collection trovata. Prova a cercare qualcos'altro! 🔍
+  </p>
+
+  <!-- Pulsante Upload con Dropzone -->
+  <div
+    class="upload-collection-wrapper"
+    [class.drag-over]="isDragging"
+    (dragover)="onDragOver($event)"
+    (dragleave)="onDragLeave($event)"
+    (drop)="onDrop($event)"
+  >
+    <button class="upload-collection-btn" (click)="uploadInput.click()">
+      <fa-icon [icon]="'upload'"></fa-icon>
+      Upload Collection
+    </button>
+
+    <input
+      #uploadInput
+      type="file"
+      accept=".json"
+      style="display: none"
+      (change)="handleFileUpload($event)"
+    />
+
+    <p class="drop-hint">
+      Trascina qui un file <strong>.json</strong> per importarlo
+    </p>
+  </div>
+</div>

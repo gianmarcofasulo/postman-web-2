@@ -1,0 +1,16 @@
+<div class="status-code">
+    <div class="status-text" [ngClass]="getStatusClass()" *ngIf="status">
+      {{ status }}
+      <fa-icon [icon]="'triangle-exclamation'" class="status-icon"></fa-icon>
+    </div>
+
+    <div class="status-text" *ngIf="time">
+      {{ time }}
+      <fa-icon [icon]="'stopwatch'" class="status-icon"></fa-icon>
+    </div>
+
+    <div class="status-text" *ngIf="size">
+      {{ size }}
+      <fa-icon [icon]="'memory'" class="status-icon"></fa-icon>
+    </div>
+  </div>
